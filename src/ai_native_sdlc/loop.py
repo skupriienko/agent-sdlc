@@ -47,8 +47,8 @@ PHASE_TEMPLATES = {
 def sanitize_epic_name(epic_name: str) -> str:
     """Sanitizes epic name to prevent CWE-22 path traversal attacks."""
     clean = re.sub(r"[^a-zA-Z0-9_-]", "-", epic_name).strip("-")
-    if not clean:
-        raise ValueError("Invalid epic name: must contain alphanumeric characters")
+    if not clean or not re.search(r"[a-zA-Z0-9]", clean):
+        raise ValueError("Invalid epic name: must contain at least one ASCII alphanumeric character")
     return clean
 
 
