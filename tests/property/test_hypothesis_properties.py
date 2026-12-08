@@ -1,4 +1,4 @@
-"""Property-based tests using Hypothesis for ai_native_sdlc."""
+"""Property-based tests using Hypothesis for agent_sdlc."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from hypothesis.stateful import RuleBasedStateMachine, invariant, rule
 
-from ai_native_sdlc import PHASES, SDLCManager, sanitize_epic_name
+from agent_sdlc import PHASES, SDLCManager, sanitize_epic_name
 
 
 @given(st.text(min_size=0, max_size=80))

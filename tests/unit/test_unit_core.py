@@ -1,4 +1,4 @@
-"""Unit tests for ai_native_sdlc core logic."""
+"""Unit tests for agent_sdlc core logic."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from ai_native_sdlc import (
+from agent_sdlc import (
     PHASE_TEMPLATES,
     PHASES,
     EpicReport,
@@ -17,7 +17,7 @@ from ai_native_sdlc import (
 
 
 def test_version_matches_expected() -> None:
-    assert __version__ == "1.1.0"
+    assert __version__ == "1.1.1"
 
 
 def test_phases_order_and_templates_complete() -> None:

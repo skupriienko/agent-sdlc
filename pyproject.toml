@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ai-native-sdlc"
-version = "1.1.0"
-description = "6-Phase Artifact Loop Engine & Spec-Driven Development Framework for AI Coding Agents"
+name = "agent-sdlc"
+version = "1.1.1"
+description = "Prevents AI coding agents from editing files without specs or test locks by enforcing a deterministic 6-phase Markdown artifact loop with CWE-22 path confinement."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -45,12 +45,12 @@ dev = [
 ]
 
 [project.scripts]
-sdlc = "ai_native_sdlc.cli:main"
+sdlc = "agent_sdlc.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/ai-native-sdlc"
-Repository = "https://github.com/skupriienko/ai-native-sdlc"
-Issues = "https://github.com/skupriienko/ai-native-sdlc/issues"
+Homepage = "https://github.com/skupriienko/agent-sdlc"
+Repository = "https://github.com/skupriienko/agent-sdlc"
+Issues = "https://github.com/skupriienko/agent-sdlc/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -66,7 +66,7 @@ pythonpath = ["src"]
 markers = ["fuzz_long: long-running atheris fuzzing"]
 
 [tool.mutmut]
-paths_to_mutate = ["src/ai_native_sdlc/"]
+paths_to_mutate = ["src/agent_sdlc/"]
 tests_dir = ["tests/"]
 also_copy = ["pyproject.toml", "README.md", "LICENSE", "examples/"]
 pytest_add_cli_args = ["-p", "no:randomly", "-p", "no:cacheprovider"]

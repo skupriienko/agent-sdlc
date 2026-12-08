@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Kilo-Org/kilocode/main/schemas/kilo.json",
   "version": "1.0.0",
-  "name": "ai-native-sdlc",
+  "name": "agent-sdlc",
   "description": "6-Phase Artifact Loop Engine & Spec-Driven Development Framework for AI Coding Agents",
   "tools": [
     {
@@ -11,6 +11,6 @@
     }
   ],
   "rules": [
-    ".kilo/rules/ai-native-sdlc.md"
+    ".kilo/rules/agent-sdlc.md"
   ]
 }

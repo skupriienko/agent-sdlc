@@ -1,4 +1,4 @@
-"""Integration tests for ai_native_sdlc CLI and file workflows."""
+"""Integration tests for agent_sdlc CLI and file workflows."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ def _run_cli(args: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
     src_dir = str(Path(__file__).resolve().parents[2] / "src")
     env["PYTHONPATH"] = f"{src_dir}{os.pathsep}{env.get('PYTHONPATH', '')}"
     return subprocess.run(
-        [sys.executable, "-m", "ai_native_sdlc.cli", *args],
+        [sys.executable, "-m", "agent_sdlc.cli", *args],
         cwd=str(cwd),
         env=env,
         capture_output=True,

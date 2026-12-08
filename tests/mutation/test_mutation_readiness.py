@@ -1,4 +1,4 @@
-"""Mutation testing readiness and sharp boundary tests for ai_native_sdlc."""
+"""Mutation testing readiness and sharp boundary tests for agent_sdlc."""
 
 from __future__ import annotations
 
@@ -7,14 +7,14 @@ from pathlib import Path
 import pytest
 import tomllib
 
-from ai_native_sdlc import PHASES, SDLCManager, sanitize_epic_name
+from agent_sdlc import PHASES, SDLCManager, sanitize_epic_name
 
 
 def test_mutmut_configuration_present() -> None:
     pyproj_path = Path(__file__).resolve().parents[2] / "pyproject.toml"
     cfg = tomllib.loads(pyproj_path.read_text(encoding="utf-8"))
     mut = cfg["tool"]["mutmut"]
-    assert mut["paths_to_mutate"] == ["src/ai_native_sdlc/"]
+    assert mut["paths_to_mutate"] == ["src/agent_sdlc/"]
     assert mut["tests_dir"] == ["tests/"]
     assert "-m" in mut["pytest_add_cli_args_test_selection"]
 

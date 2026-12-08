@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# One-liner installer for ai-native-sdlc
+# One-liner installer for agent-sdlc
 set -euo pipefail
 
-echo "==> Installing ai-native-sdlc in editable mode..."
+echo "==> Installing agent-sdlc in editable mode..."
 python3 -m pip install --upgrade pip
 python3 -m pip install -e .
 

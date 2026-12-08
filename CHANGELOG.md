@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with secondary CalVer release tracking (`YYYY.MM.DD.N`).
 
+## [1.1.1] - 2026-12-08
+
+### Changed
+- Renamed package and repository from `ai-native-sdlc` (`ai_native_sdlc`) to `agent-sdlc` (`agent_sdlc`).
+- Added `docs/spec.md`, updated `README.md` with technical architecture reference and maintainer metadata, and refreshed package description.
+
 ## [1.1.0] - 2026-11-03 (CalVer: 2026.11.03.1)
 
 ### Changed
@@ -16,7 +22,7 @@ with secondary CalVer release tracking (`YYYY.MM.DD.N`).
 ## [1.0.0] - 2026-11-02 (CalVer: 2026.11.02.1)
 
 ### Added
-- Initial public open-source release of `ai-native-sdlc` (6-Phase Artifact Loop Engine & Spec-Driven Development).
+- Initial public open-source release of `agent-sdlc` (6-Phase Artifact Loop Engine & Spec-Driven Development).
 - Enforces 6-phase artifact loop: intent.md -> spec.md -> plan.md -> tasks.md -> test-lock -> receipt.md.
 - Spec-Driven Development gate checks preventing premature code mutation without validated design.
 - Automated artifact scaffolding and completion status auditing.

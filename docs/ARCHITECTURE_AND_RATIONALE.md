@@ -1,7 +1,7 @@
 # Architecture and Rationale
 
 ## 1. CS / OS / Filesystem Fundamentals
-`ai-native-sdlc` models a software change as six deterministic Markdown files (`intent.md`, `spec.md`, `plan.md`, `tasks.md`, `test_lock.md`, `receipt.md`) inside a confined directory tree. Directory resolution uses `Path.resolve()` and `Path.is_relative_to()` to enforce POSIX/NTFS path containment.
+`agent-sdlc` models a software change as six deterministic Markdown files (`intent.md`, `spec.md`, `plan.md`, `tasks.md`, `test_lock.md`, `receipt.md`) inside a confined directory tree. Directory resolution uses `Path.resolve()` and `Path.is_relative_to()` to enforce POSIX/NTFS path containment.
 
 ## 2. Threat Model & Failure Modes
 1. **Unstructured Agent Drift:** Coding agents edit files before agreeing on contracts or rollback plans.

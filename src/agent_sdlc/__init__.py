@@ -1,6 +1,6 @@
-"""ai-native-sdlc: 6-Phase Artifact Loop Engine & Spec-Driven Development."""
+"""agent-sdlc: 6-Phase Artifact Loop Engine & Spec-Driven Development."""
 
-from ai_native_sdlc.loop import (
+from agent_sdlc.loop import (
     PHASE_TEMPLATES,
     PHASES,
     EpicReport,
@@ -8,7 +8,7 @@ from ai_native_sdlc.loop import (
     sanitize_epic_name,
 )
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 __all__ = [
     "PHASES",

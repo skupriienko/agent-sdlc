@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from ai_native_sdlc import SDLCManager, sanitize_epic_name
+from agent_sdlc import SDLCManager, sanitize_epic_name
 
 try:
     import atheris  # type: ignore[import-not-found]

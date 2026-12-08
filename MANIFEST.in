@@ -2,5 +2,5 @@ include README.md
 include LICENSE
 include requirements.txt
 include requirements-dev.txt
-include src/ai_native_sdlc/py.typed
+include src/agent_sdlc/py.typed
 recursive-include .kilo *.jsonc *.md

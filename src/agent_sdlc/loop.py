@@ -1,4 +1,4 @@
-"""ai_native_sdlc — 6-Phase Artifact Loop Engine."""
+"""agent_sdlc — 6-Phase Artifact Loop Engine."""
 
 from __future__ import annotations
 

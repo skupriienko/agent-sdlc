@@ -1,4 +1,4 @@
-"""Edge cases and throughput benchmark for ai_native_sdlc."""
+"""Edge cases and throughput benchmark for agent_sdlc."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from ai_native_sdlc import SDLCManager, sanitize_epic_name
+from agent_sdlc import SDLCManager, sanitize_epic_name
 
 
 def main() -> None:

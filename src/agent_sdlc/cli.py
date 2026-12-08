@@ -1,10 +1,10 @@
-"""CLI interface for ai-native-sdlc."""
+"""CLI interface for agent-sdlc."""
 
 import argparse
 import json
 import sys
 
-from ai_native_sdlc.loop import PHASES, SDLCManager
+from agent_sdlc.loop import PHASES, SDLCManager
 
 
 def main() -> None:

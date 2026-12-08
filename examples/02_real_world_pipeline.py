@@ -5,7 +5,7 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-from ai_native_sdlc import SDLCManager
+from agent_sdlc import SDLCManager
 
 
 def main() -> None:
