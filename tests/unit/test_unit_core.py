@@ -17,7 +17,7 @@ from agent_sdlc import (
 
 
 def test_version_matches_expected() -> None:
-    assert __version__ == "1.1.1"
+    assert __version__ == "1.1.2"
 
 
 def test_phases_order_and_templates_complete() -> None:
