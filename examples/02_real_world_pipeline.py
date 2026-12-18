@@ -14,7 +14,9 @@ def main() -> None:
         epic_dir = mgr.init_epic("payment-gateway")
 
         # Customize intent.md and simulate missing receipt.md
-        (epic_dir / "intent.md").write_text("# 1. PLAN\n- Problem: Timeout on checkout\n", encoding="utf-8")
+        (epic_dir / "intent.md").write_text(
+            "# 1. PLAN\n- Problem: Timeout on checkout\n", encoding="utf-8"
+        )
         (epic_dir / "receipt.md").unlink()
 
         partial = mgr.report("payment-gateway")
