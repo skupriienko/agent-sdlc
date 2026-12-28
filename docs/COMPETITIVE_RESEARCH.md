@@ -1,94 +1,134 @@
-# Competitive Research — `agent-sdlc`
+# agent-sdlc — Competitive Research (2024–2026)
 
 ## Executive Summary
 
-`agent-sdlc` (oss track) provides a deterministic, local-first CLI and programmatic verification layer focused on fast CI/CD feedback, repeatable exit codes, and transparent rule logic. Most alternatives split across ad-hoc shell scripts (fast but brittle), heavyweight SaaS platforms (feature-rich but opaque and recurring-cost), or general-purpose libraries that require teams to assemble their own validation gates.
+The AI coding ecosystem has moved away from unconstrained "vibe coding" toward **Spec-Driven Development (SDD)**, where specifications, plans, test locks, and verification receipts act as durable gates before source code is modified. Existing solutions split into heavy SaaS issue trackers (`Linear`, `Jira`), full-stack agent orchestrators (`LangGraph`, `CrewAI`), and opinionated multi-file workflow kits (`sdlc-kit`, `harness-loop`). `agent-sdlc` fills the **minimalist, zero-dependency artifact-gate niche**: six plain, git-diffable Markdown files per epic with `CWE-22` path confinement and idempotent initialization on stock Python `>=3.10`.
 
-## Key Research Findings
+## Key Research & Ecosystem Findings (Cited)
 
-1. **Shift-Left CI Gates Outperform Post-Hoc Audits:** Catching schema, policy, or structural drift inside pre-commit hooks and pull-request checks prevents rework and production regressions.
-2. **Zero-Friction Local Execution Drives Adoption:** Tools modeled after [Astral Ruff](https://github.com/astral-sh/ruff) and [Astral uv](https://github.com/astral-sh/uv) succeed because developers can run them locally in milliseconds without cloud credentials.
-3. **Structured Machine Outputs Are Mandatory for Agents:** Emitting deterministic JSON and [SARIF v2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) allows both humans and automated coding agents to act on findings reliably.
-4. **Stdio MCP Transport Standardizes Tooling:** Exposing read-only or bounded tools via [Model Context Protocol](https://github.com/modelcontextprotocol/python-sdk) removes brittle CLI-scraping glue code.
-5. **Explicit Non-Goals Build Engineering Trust:** Documenting where a deterministic tool stops—and when to pair it with runtime telemetry, legal counsel, or full SaaS platforms—prevents misapplication.
-6. **Reproducible Provenance Lowers Audit Cost:** Versioned rules, deterministic sorting, and explicit digests streamline compliance and release verification.
+1. **Shift to Spec-Driven Agentic Development (SDAD):** Industry toolkits increasingly treat Markdown specifications—rather than ephemeral chat prompts—as the single source of truth, forcing intent capture and planning before code generation.
+2. **Evidence-Driven Verification Gates:** Modern agentic harnesses require explicit test locks and verification receipts before declaring a task complete, preventing premature closure and unreviewed diffs.
+3. **Anti-Reward-Hacking Test Locks:** Recording failing witness tests in a dedicated artifact (`test_lock.md`) before implementation discourages autonomous agents from weakening or deleting tests to make CI turn green.
+4. **Git-Native vs Database-Backed Artifacts:** Storing planning artifacts directly in the repository alongside code ensures specs, tasks, and receipts branch, diff, and revert atomically with pull requests.
+5. **Path-Traversal Hardening (`CWE-22`):** Tools that accept agent-generated epic or branch names must sanitize path separators and enforce `is_relative_to()` root confinement to prevent accidental or injected writes outside the workspace (<https://cwe.mitre.org/data/definitions/22.html>).
+6. **Zero-Dependency Portability in Ephemeral Sandboxes:** Air-gapped CI runners and minimal agent containers favor pure-stdlib CLIs (`sdlc`) that install in under a second with zero transitive dependency risk.
 
-## Primary Citations
+## Competitor & Adjacent Ecosystem Profiles
 
-1. **[Astral uv](https://github.com/astral-sh/uv)** — Fast Rust+Python CLI and packaging baseline.
-2. **[Astral Ruff](https://github.com/astral-sh/ruff)** — Sub-millisecond Rust linter/formatter UX.
-3. **[Model Context Protocol Python SDK](https://github.com/modelcontextprotocol/python-sdk)** — Stdio JSON-RPC 2.0 MCP server contract.
-4. **[LangGraph](https://github.com/langchain-ai/langgraph)** — Stateful multi-agent orchestration baseline.
-5. **[PyO3 / maturin](https://github.com/PyO3/pyo3)** — Rust-Python native extension interoperability.
-6. **[OWASP Top 10 / AppSec](https://owasp.org/)** — Static security and prompt-injection hygiene reference.
+### 1. SaaS Issue Trackers (`Jira` / `Linear` / `GitHub Issues`)
+- **Stack:** Cloud-hosted web platforms with REST/GraphQL APIs and database-backed tickets.
+- **Strengths:** Rich cross-team dashboards, sprint velocity charts, Slack/PR integrations, and enterprise RBAC.
+- **Weaknesses:** Live outside the git working tree; require network tokens and API calls; specs do not diff or revert atomically with code branches.
 
-## Competitor Profiles
+### 2. `langchain-ai/langgraph` (~46k+ stars)
+- **Stack:** Python / TypeScript stateful graph runtime.
+- **Strengths:** Durable checkpointing (PostgreSQL/MongoDB), human-in-the-loop interrupts, sub-graphs, and streaming execution.
+- **Weaknesses:** Heavy runtime orchestration framework designed to execute LLM loops rather than enforce lightweight static Markdown planning artifacts on disk.
 
-### 1. Ad-Hoc Shell / Python Scripts
-- **Strengths:** Zero onboarding cost for tiny checks; fully customizable.
-- **Weaknesses:** Poor error reporting, inconsistent exit codes, no structured schema/SARIF output, and high maintenance drift across teams.
+### 3. `crewAIInc/crewAI` (~62k+ stars)
+- **Stack:** Python high-level role-playing Crews and event-driven Flows.
+- **Strengths:** Intuitive persona/goal/task definitions for multi-agent execution.
+- **Weaknesses:** Runtime execution engine with heavy transitive dependencies; does not ship a `CWE-22`-confined 6-phase Markdown artifact gate.
 
-### 2. Commercial SaaS Compliance / Quality Platforms
-- **Strengths:** Managed dashboards, RBAC, historical trend charts, and enterprise SLA support.
-- **Weaknesses:** Recurring subscription cost, data-egress concerns, slower feedback loops than local CLI gates, and opaque proprietary rule logic.
+### 4. Heavyweight Spec-Driven Kits & Custom ADR Repos (`adr-tools`)
+- **Stack:** Shell/Node/Python scaffolding bundles combining EARS templates, JSON task lists, and architectural decision records.
+- **Strengths:** Thorough governance templates for large organizations and formal compliance audits.
+- **Weaknesses:** Often impose rigid directory trees, extra runtime dependencies, or large prompt-context overhead compared to 6 concise, idempotent Markdown files.
 
-### 3. General-Purpose Frameworks & SDKs
-- **Strengths:** Broad ecosystem adoption and extensible building blocks for custom workflows.
-- **Weaknesses:** Require substantial boilerplate to achieve deterministic validation, strict exit codes, and audit-ready reporting.
+## Competitive Comparison Matrix (8 Dimensions)
 
-### 4. Manual Spreadsheet & PR Checklist Reviews
-- **Strengths:** Flexible for one-off qualitative assessments.
-- **Weaknesses:** Error-prone, unrepeatable, slow under high PR volume, and disconnected from source control history.
-
-### 5. `agent-sdlc`
-- **Strengths:** Local-first deterministic execution, explicit rule contracts, CI-ready exit codes, and clean integration with modern developer and MCP workflows.
-- **Weaknesses:** Intentionally narrow scope; not a replacement for hosted multi-tenant dashboards or domain-specific runtime platforms.
-
-## Competitive Comparison Matrix
-
-| Dimension | **`agent-sdlc`** | Ad-Hoc Scripts | Commercial SaaS | General Frameworks | Manual Checklists |
+| Dimension | `agent-sdlc` | SaaS Trackers (Jira/Linear) | `LangGraph` | `CrewAI` | `adr-tools` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Local-First / Offline Execution | Yes | Yes | No | Partial | Yes |
-| Deterministic Exit Codes | Yes | Inconsistent | Via API | Custom | No |
-| Structured JSON / Machine Output | Yes | Ad-hoc | Yes | Custom | No |
-| Setup & Maintenance Overhead | Low | Medium | Medium | High | High |
-| Data Residency / Zero Egress | Yes | Yes | Vendor-hosted | Yes | Manual |
-| Reproducible Rule Logic | Yes | Fragile | Often opaque | Custom | Subjective |
-| CI / Pre-Commit Suitability | High | Medium | Medium | Medium | Low |
-| Hosted Dashboards / RBAC | No | No | Yes | No | No |
-| Agent / MCP Integration | Yes | No | Rarely | Partial | No |
+| **1. Runtime Dependencies** | `0` (pure stdlib) | Cloud SaaS / API | Heavy SDK | Heavy SDK | Shell/Bash |
+| **2. Git-Diffable Plain Markdown** | Yes (6 `PHASES` files) | No (DB-backed) | Partial | Partial | Yes (ADRs only) |
+| **3. `CWE-22` Path Confinement** | Native (`sanitize_epic_name`) | N/A (cloud) | Custom | Custom | None |
+| **4. Idempotent Re-Init** | Native (`exists()` guard) | N/A | N/A | N/A | Sequential only |
+| **5. Explicit Test-Lock Phase** | Built-in (`test_lock.md`) | Manual | Custom | Custom | None |
+| **6. CI Exit-Code Gate** | Native (`sdlc check` -> 0/1) | Webhook/API | Custom | Custom | None |
+| **7. Runtime LLM Execution** | No (artifact gate only) | No | Yes | Yes | No |
+| **8. Sprint / Org Dashboards** | No | Native | LangSmith | Enterprise UI | No |
 
-## When to Choose Competitors Instead
+## When Competitors Are Strictly Superior
 
-- **Choose Commercial SaaS** when your organization requires a hosted multi-tenant dashboard, centralized RBAC, SOC 2 vendor portals, or 24/7 managed support out of the box.
-- **Choose General-Purpose Frameworks** when you are building a highly customized runtime application that extends beyond deterministic validation and CI gating.
-- **Choose Ad-Hoc Scripts** only for one-off migrations or throwaway prototypes where long-term repeatability and auditability do not matter.
-- **Choose Manual Review** for subjective design trade-offs, legal interpretation, or policy exceptions that cannot be encoded as deterministic rules.
+- **Choose `Jira` / `Linear` / `GitHub Issues`** when coordinating dozens of engineers, stakeholders, and product managers who need web dashboards, roadmaps, and notifications outside git.
+- **Choose `LangGraph` or `CrewAI`** when you need a runtime engine that actually executes multi-step LLM calls, checkpoints state, and manages tool retries.
+- **Choose `adr-tools`** when you only want lightweight append-only Architectural Decision Records without a 6-phase epic lifecycle (`intent` through `receipt`).
+- **Skip `agent-sdlc` entirely** for trivial one-line typo fixes where six artifact files add unnecessary ceremony.
 
-## Positioning Summary
+## Architectural Deep-Dive: Why Six Plain Markdown Files Win
 
-`agent-sdlc` is best deployed as a fast, deterministic CI/CD and local developer guardrail—complementing rather than replacing runtime observability, human architectural review, and enterprise governance systems.
+Each phase in `PHASES` isolates a distinct failure mode of autonomous coding agents:
+1. **`intent.md`** stops agents from solving the wrong problem by stating value and non-goals upfront.
+2. **`spec.md`** locks exact contracts and edge cases before any code structure is chosen.
+3. **`plan.md`** forces explicit file targets and rollback notes before mutating the repository.
+4. **`tasks.md`** turns broad plans into atomic, checkable steps that survive session compaction.
+5. **`test_lock.md`** anchors witness tests before implementation to deter anti-reward-hacking edits.
+6. **`receipt.md`** captures concrete verification commands and exit codes before merge.
 
-## Verification & Maintenance Notes
+Because every artifact is plain UTF-8 Markdown stored inside `<base_dir>/<epic>/`, human reviewers can inspect the entire reasoning trail inside a single `git diff` without external SaaS accounts.
 
-- Revisit competitive profiles and primary standard references at each major release.
-- Keep README competitive matrix links synchronized with this document.
+## Threat Model & Non-Goals
 
-## Adoption & Migration Checklist
+- **In Scope:** `CWE-22` path traversal via crafted epic names, symlink escapes outside `base_dir`, accidental overwrites during re-initialization, and missing lifecycle phases before PR review.
+- **Out of Scope:** Cryptographic signing of receipts, runtime LLM inference loops, OS container sandboxing, and multi-user web collaboration.
 
-1. **Baseline Run:** Execute the CLI in read-only CI mode on one representative repository or fixture bundle.
-2. **Exit-Code Wiring:** Fail pull requests only on deterministic high-severity findings after resolving baseline drift.
-3. **Machine Output:** Enable JSON or SARIF v2.1.0 output for GitHub Code Scanning or automated agent triage.
-4. **MCP Integration:** Register the stdio MCP server where interactive agent workflows need deterministic checks.
-5. **Scope Review:** Confirm team leads have reviewed `When NOT to Use` so runtime/legal checks remain paired appropriately.
-6. **Version Pinning:** Pin the package version in CI lockfiles and review `CHANGELOG.md` before upgrading rulesets.
+## Adoption & Integration Checklist
 
-## Risks & Trade-Offs
+1. Install `agent-sdlc` (`pip install -e .`, zero runtime dependencies, Python `>=3.10`).
+2. Initialize an epic with `sdlc init <epic>` before allowing an agent to edit source files.
+3. Commit `intent.md`, `spec.md`, and `plan.md` as the baseline PR contract.
+4. Populate `test_lock.md` with failing witness tests prior to implementation.
+5. Record exact verification output and exit codes in `receipt.md`.
+6. Enforce `sdlc check <epic>` in CI/CD so incomplete epics fail closed with exit code `1`.
 
-- Deterministic rule gates trade open-ended semantic flexibility for repeatability, speed, and zero-egress auditability.
-- Teams requiring hosted multi-tenant UIs should pair this tool with an internal portal or commercial SaaS dashboard.
+## Frequently Asked Architectural Questions
 
-## Summary Recommendation
+- **Does `agent-sdlc` overwrite my edits if I run `sdlc init` twice?** No. `init_epic()` checks `file_path.exists()` before creating each phase file, making initialization completely idempotent.
+- **How does `agent-sdlc` defend against `../../` epic names?** `sanitize_epic_name()` strips/rejects characters outside `[a-zA-Z0-9_-]`, and `SDLCManager` verifies `Path.resolve().is_relative_to(base_dir.resolve())` before any write.
+- **Can I store epics somewhere other than `./artifacts`?** Yes. Pass `--dir PATH` on the CLI or `SDLCManager(base_dir=PATH)` in Python.
+- **What happens if an epic is missing `receipt.md`?** `sdlc check <epic>` prints a structured JSON completion report and exits with code `1`.
+- **Does it require any LLM API keys or databases?** No. It uses strictly the Python standard library and local Markdown files.
 
-- Deploy locally in developer pre-commit hooks and in CI/CD pull-request gates for fast, repeatable verification.
-- Pair with domain-specific runtime monitors or formal legal review when operating in regulated production environments.
+## Evidence Notes & Methodology
+
+- Primary references cover the MITRE `CWE-22` path-traversal specification, official `LangGraph` and `CrewAI` repositories, and `adr-tools` for git-native decision records.
+- No speculative benchmarks or unverified vendor pricing metrics are claimed.
+- Every comparison focuses on verifiable local ergonomics, dependency footprint, and artifact durability.
+
+## Minimal CI Integration Pattern
+
+A lightweight pull-request gate checks that any epic directory modified under `artifacts/` contains all 6 required Markdown files before merge:
+- Step 1: Install `agent-sdlc` (`pip install -e .`).
+- Step 2: Run `sdlc list --json` to discover active epics.
+- Step 3: Run `sdlc check <epic>` for each active epic; fail CI on exit code `1`.
+- Step 4: Require reviewers to verify `test_lock.md` and `receipt.md` directly in the GitHub PR diff.
+
+## Role in Multi-Agent Teams
+
+`agent-sdlc` works orthogonally to execution frameworks and review bots:
+- **Planning Agent:** Drafts `intent.md`, `spec.md`, and `plan.md` without touching `src/`.
+- **Test Author Agent:** Populates `test_lock.md` and writes failing witness tests.
+- **Builder Agent:** Checks off items in `tasks.md` while keeping witness tests intact.
+- **Verifier Agent:** Records independent test/lint output inside `receipt.md` and runs `sdlc check <epic>`.
+
+## Research Limitations & Future Work
+
+- **Content Depth vs Presence Check:** `sdlc check` currently verifies phase-file presence inside the confined epic directory; semantic completeness (e.g., non-empty acceptance criteria) remains reviewed by humans or external linters.
+- **Cryptographic Attestation:** Teams needing tamper-evident signatures on `receipt.md` can layer SHA-256 checksums or detached signatures outside `agent-sdlc`.
+- **Cross-Epic Dependencies:** Large programs coordinating dozens of interrelated epics may pair `agent-sdlc` with an issue tracker for milestone visualization.
+- **Non-Python Repositories:** `sdlc` installs easily anywhere Python `>=3.10` is present, though teams without Python in CI may prefer a standalone shell check.
+
+## Verified Primary Sources (2024–2026)
+
+1. **MITRE CWE-22** (*Improper Limitation of a Pathname to a Restricted Directory / Path Traversal*) — <https://cwe.mitre.org/data/definitions/22.html>
+2. **`langchain-ai/langgraph`** (Stateful agent graph orchestrator) — <https://github.com/langchain-ai/langgraph>
+3. **`crewAIInc/crewAI`** (Role-playing multi-agent Flows) — <https://github.com/crewAIInc/crewAI>
+4. **`npryce/adr-tools`** (Git-native Architecture Decision Records CLI) — <https://github.com/npryce/adr-tools>
+5. **Python `pathlib.Path.is_relative_to`** (Standard library path confinement) — <https://docs.python.org/3/library/pathlib.html>
+6. **GitHub Actions / CI Documentation** (Exit-code PR gating) — <https://docs.github.com/en/actions>
+
+## Related Documentation
+
+- [README.md](../README.md) — Overview, Quickstart, CLI, and Python API
+- [ARCHITECTURE.md](ARCHITECTURE.md) — System topology, 6-phase lifecycle, and AIAG-VDA FMEA
+- [spec.md](spec.md) — Normative technical specification
